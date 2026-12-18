@@ -176,7 +176,7 @@ function svgA(key,e){
 const lerpP=(a,b,t)=>{const o={};for(const j in a)o[j]=b[j]?[a[j][0]+(b[j][0]-a[j][0])*t,a[j][1]+(b[j][1]-a[j][1])*t]:a[j];return o};
 const ease=x=>x<.5?2*x*x:1-((-2*x+2)**2)/2;
 function phase(ms){const c=ms%3400;if(c<1000)return ease(c/1000);if(c<1500)return 1;if(c<3000)return 1-ease((c-1500)/1500);return 0}
-const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const RM={matches:false};
 let vis=new Set();
 const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target)));
 function frame(ms){
