@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>План тренировок: верх тела</title>
+<meta name="claude:search" content="Приложение-тренировочный план на 4 дня для верха тела с вкладками по дням: грудь, спина, плечи, руки. Каждое упражнение показано схемой фигуры со стрелкой направления движения, с подходами, повторами, отдыхом, отметкой выполненных подходов, полем веса и таймером отдыха. Похоже на фитнес-приложение для зала.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#4fb3e8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Тренировки"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--sky:#4fb3e8;--or:#ff7a1a;--soft:light-dark(#eef6fc,#13243a);--line:light-dark(#d5e3ef,#24384f);--mut:light-dark(#4b5d73,#9fb3c8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.top{background:var(--sky);color:#10223a;padding:22px 0 18px}
+.in{max-width:760px;margin:0 auto;padding:0 16px}
+.top small{font-weight:600;font-size:14px}
+.top h1{font-size:clamp(30px,7vw,44px);font-weight:800;margin:4px 0 6px}
+.top p{margin:0 0 14px;font-size:16px}
+.bar{height:10px;background:rgba(255,255,255,.45);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--or);width:0;transition:width .3s}
+.prog{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-top:6px}
+.prog button{background:none;border:0;text-decoration:underline;padding:0;min-height:32px}
+main{padding:14px 0 150px}
+details{background:var(--soft);border-radius:12px;padding:0 14px;margin-bottom:14px}
+summary{font-family:Outfit;font-size:18px;padding:12px 0;min-height:44px;cursor:pointer}
+details ul{margin:0 0 14px;padding-left:20px;font-size:15px}
+details li{margin:4px 0}details strong{color:var(--or)}
+.ex{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.ex.done{border-color:var(--or)}
+.pic{position:relative;background:var(--soft)}
+.ph{display:grid;aspect-ratio:3/2;overflow:hidden}
+.ph img{grid-area:1/1;width:100%;height:100%;object-fit:cover;display:block}
+.ph img+img{animation:sw 2.4s infinite}
+@keyframes sw{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+.dir{position:absolute;right:10px;bottom:10px;background:var(--or);color:#fff;font-family:Outfit;font-size:17px;border-radius:20px;padding:5px 12px}
+@media(prefers-reduced-motion:reduce){.ph{grid-template-columns:1fr 1fr;aspect-ratio:3/1;gap:2px}.ph img{grid-area:auto}.ph img+img{animation:none}}
+.pic svg{display:block;width:100%;height:auto;max-height:340px}
+.num{position:absolute;left:12px;top:10px;font-family:Outfit;font-size:15px;background:var(--bg);border-radius:20px;padding:3px 10px}
+.ex.done .num{background:var(--or);color:#fff}
+.t{padding:12px 14px 14px}
+.t h3{font-size:22px}
+.sr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 10px}
+.sr div{background:var(--soft);border-radius:12px;padding:8px 10px}
+.sr b{display:block;font-family:Outfit;font-size:28px;line-height:1.1;color:var(--or)}
+.sr span{color:var(--mut);font-size:13px}
+.t p{margin:0 0 10px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.sets{display:flex;gap:8px;flex-wrap:wrap}
+.sets button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);font-family:Outfit;font-size:17px}
+.sets button.on{background:var(--or);border-color:var(--or);color:#fff}
+.t label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+.t input{font:16px Inter;width:90px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.fig{stroke-linecap:round;stroke-linejoin:round;fill:none}
+.gh{opacity:.25;filter:grayscale(1)}
+.eq{stroke:var(--mut);stroke-width:3;fill:none;stroke-linecap:round}
+.eqf{fill:var(--mut);stroke:none}
+.wt{stroke:#55657a;stroke-width:3;fill:#2a3448}
+.cab{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:3 3}
+.ar{stroke:var(--or);stroke-width:4;fill:none;stroke-linecap:round}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin:0 0 12px}
+.legend i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px;border-radius:2px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px 8px}
+nav button{border:0;background:none;border-radius:12px;padding:8px 2px;min-height:56px;display:flex;flex-direction:column;align-items:center;gap:1px}
+nav b{font-family:Outfit;font-size:17px}
+nav span{font-size:12px;color:var(--mut);line-height:1.2;text-align:center}
+nav button[aria-selected=true]{background:var(--sky);color:#10223a}
+nav button[aria-selected=true] span{color:#10223a}
+#rest{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;width:min(728px,calc(100% - 24px));background:#10223a;color:#fff;border-radius:14px;padding:10px 14px;display:none;align-items:center;gap:12px;z-index:6}
+#rest.show{display:flex}
+#rest b{font-family:Outfit;font-size:28px;min-width:3ch}
+#rest span{flex:1;font-size:14px}
+#rest button{background:var(--or);border:0;color:#fff;border-radius:10px;padding:10px 14px;min-height:44px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style></head><body>
+<header class="top"><div class="in"><small id="dd"></small><h1 id="dt"></h1><p id="ds"></p><div class="bar"><i id="pb"></i></div><div class="prog"><span id="pt"></span><button id="reset" type="button">Начать заново</button></div></div></header>
+<main class="in">
+<details><summary>Как работать с весом</summary><ul>
+<li>Вес такой, чтобы последние <strong>1–2 повтора</strong> были тяжёлыми, но с чистой техникой.</li>
+<li>Сделал верх диапазона во всех подходах, тогда в следующий раз <strong>+2,5 кг</strong> в базе или <strong>+1 кг</strong> в изоляции.</li>
+<li>Вниз медленно, <strong>2–3 с</strong>, вверх мощно. Перед базовыми упражнениями 2–3 разминочных подхода.</li>
+<li><strong>5 недель</strong> растёшь в весах, 6-я неделя разгрузка: минус 30–40% веса, половина подходов.</li>
+<li>Рельеф делает питание: дефицит <strong>300–500 ккал</strong>, белок 1,6–2 г на кг, 8–10 тыс. шагов.</li>
+</ul></details>
+<p class="legend">Персонаж повторяет упражнение в правильном темпе: вверх за 1 секунду, вниз за 1,5. Оранжевая стрелка показывает направление усилия.</p>
+<div id="list"></div>
+</main>
+<div id="rest" role="status"><b id="rt">0:00</b><span id="rl">Отдых</span><button id="rs" type="button">Пропустить</button></div>
+<nav aria-label="Дни тренировок"><div class="in" role="tablist" id="tabs"></div></nav>
+<script>
+{
+const L={head:[50,98],s:[62,104],p:[118,104],k:[140,110],f:[150,148]};
+const S={head:[103,44],s:[100,58],p:[100,100],k:[102,126],f:[100,152]};
+const F={head:[100,44],s:[90,60],s2:[110,60],p:[100,102],k:[94,126],f:[92,152],k2:[106,126],f2:[108,152]};
+const H={head:[70,62],s:[82,72],p:[122,94],k:[112,124],f:[118,152]};
+const bench='<rect class="eqf" x="38" y="110" width="88" height="6" rx="2"/><path class="eq" d="M50 116V152M116 116V152"/>';
+const ground='<path class="eq" d="M8 152H192" style="stroke-width:2"/>';
+const X={
+bench:{n:'Жим штанги лёжа',w:'bb',eq:bench,a:{...L,e:[74,118],w:[74,96]},b:{...L,e:[66,82],w:[68,60]},ar:[[98,96,98,58]],c:'Лопатки сведены, штанга опускается к низу груди.'},
+dbbench:{n:'Жим гантелей лёжа',w:'db',eq:bench,a:{...L,e:[74,118],w:[74,96]},b:{...L,e:[66,82],w:[68,60]},ar:[[98,96,98,58]],c:'Внизу гантели на уровне груди, вверху не стучать ими.'},
+incline:{n:'Жим гантелей на наклонной',w:'db',eq:'<path class="eq" d="M112 118L62 70" style="stroke-width:6"/><path class="eq" d="M112 118V152M78 86L70 152"/>',a:{head:[58,66],s:[70,78],p:[108,112],k:[132,108],f:[138,150],e:[78,98],w:[80,80]},b:{head:[58,66],s:[70,78],p:[108,112],k:[132,108],f:[138,150],e:[73,56],w:[75,34]},ar:[[102,80,98,36]],c:'Наклон 30°. Жми вверх над ключицами.'},
+ohp:{n:'Армейский жим стоя',w:'bb',eq:'',a:{...S,e:[110,74],w:[112,56]},b:{...S,e:[104,37],w:[104,15]},ar:[[134,60,134,16]],c:'Пресс и ягодицы напряжены, поясница не прогибается.'},
+lat:{n:'Махи гантелями в стороны',w:'db',eq:'',a:{...F,e:[86,82],w:[86,102],e2:[114,82],w2:[114,102]},b:{...F,e:[70,62],w:[50,64],e2:[130,62],w2:[150,64]},ar:[[76,110,42,74,48,104],[124,110,158,74,152,104]],c:'Локти чуть согнуты, поднимай до уровня плеч.'},
+french:{n:'Французский жим лёжа',w:'bb',eq:bench,a:{...L,e:[68,76],w:[50,86]},b:{...L,e:[68,76],w:[70,54]},ar:[[38,80,72,40,36,44]],c:'Двигается только предплечье, локти смотрят вверх.'},
+pullup:{n:'Подтягивания',w:'',eq:'<path class="eq" d="M60 26H150" style="stroke-width:4"/><path class="eq" d="M146 26V152"/>',a:{head:[103,52],s:[100,66],e:[103,46],w:[104,26],p:[100,108],k:[106,130],f:[98,146]},b:{head:[104,14],s:[100,30],e:[88,44],w:[104,26],p:[100,72],k:[106,94],f:[98,110]},ar:[[126,104,126,62]],c:'Хват чуть шире плеч. Тянись грудью к перекладине. Если 6 раз тяжело, делай тягу верхнего блока.'},
+row:{n:'Тяга штанги в наклоне',w:'bb',eq:'',a:{...H,e:[80,94],w:[80,114]},b:{...H,e:[104,78],w:[100,98]},ar:[[60,122,88,96,58,100]],c:'Спина прямая, наклон около 45°. Тяни к низу живота.'},
+dbrow:{n:'Тяга гантели одной рукой',w:'db',eq:'<rect class="eqf" x="30" y="108" width="96" height="6" rx="2"/><path class="eq" d="M40 114V152M116 114V152"/>',a:{head:[42,70],s:[56,78],p:[108,82],e2:[56,94],w2:[56,108],k:[100,106],f:[120,106],k2:[126,120],f2:[132,152],e:[60,100],w:[60,120]},b:{head:[42,70],s:[56,78],p:[108,82],e2:[56,94],w2:[56,108],k:[100,106],f:[120,106],k2:[126,120],f2:[132,152],e:[82,72],w:[78,94]},ar:[[40,124,70,96,38,102]],c:'Тяни локоть назад к поясу, а не вверх.',arm2:1},
+face:{n:'Тяга каната к лицу',w:'h',eq:'<rect class="eqf" x="182" y="20" width="8" height="132"/>',cab:[186,46],a:{...S,e:[128,58],w:[150,58]},b:{...S,e:[86,50],w:[104,38]},ar:[[154,72,114,72]],c:'Блок на уровне лица. Локти высоко, разводи канат к ушам.'},
+curl:{n:'Подъём штанги на бицепс',w:'bb',eq:'',a:{...S,e:[103,80],w:[105,102]},b:{...S,e:[103,80],w:[118,64]},ar:[[118,108,128,58,144,94]],c:'Локти прижаты к корпусу, без раскачки.'},
+hammer:{n:'Молотки с гантелями',w:'db',eq:'',a:{...S,e:[103,80],w:[105,102]},b:{...S,e:[103,80],w:[118,64]},ar:[[118,108,128,58,144,94]],c:'Ладони смотрят друг на друга весь подход.'},
+dips:{n:'Отжимания на брусьях',w:'',eq:'<path class="eq" d="M56 88H150" style="stroke-width:4"/><path class="eq" d="M140 88V152M66 88V152"/>',a:{head:[110,50],s:[106,64],e:[88,68],w:[96,88],p:[98,104],k:[96,128],f:[84,138]},b:{head:[102,32],s:[98,46],e:[97,67],w:[96,88],p:[94,86],k:[92,108],f:[82,120]},ar:[[126,72,126,40]],c:'Опускайся, пока плечо не станет параллельно полу. Нет сил на 8 раз, тогда делай жим в тренажёре.'},
+seatpress:{n:'Жим гантелей сидя',w:'db',eq:'<rect class="eqf" x="78" y="110" width="36" height="6"/><path class="eq" d="M88 110L86 46" style="stroke-width:6"/><path class="eq" d="M96 116V152"/>',a:{head:[102,52],s:[98,66],p:[98,110],k:[122,112],f:[124,150],e:[108,82],w:[110,64]},b:{head:[102,52],s:[98,66],p:[98,110],k:[122,112],f:[124,150],e:[100,44],w:[101,22]},ar:[[130,66,130,24]],c:'Спинка вертикально. Внизу гантели у ушей.'},
+cross:{n:'Сведение рук в кроссовере',w:'h',eq:'<rect class="eqf" x="8" y="12" width="8" height="140"/><rect class="eqf" x="184" y="12" width="8" height="140"/>',cab:[12,16],cab2:[188,16],a:{...F,e:[70,58],w:[52,52],e2:[130,58],w2:[148,52]},b:{...F,e:[88,80],w:[98,96],e2:[112,80],w2:[102,96]},ar:[[46,66,86,108,46,102],[154,66,114,108,154,102]],c:'Шаг вперёд, сводишь руки по дуге вниз, как будто обнимаешь бочку.'},
+push:{n:'Разгибание рук на блоке',w:'h',eq:'<circle class="eq" cx="124" cy="8" r="5"/>',cab:[124,12],a:{...S,e:[103,80],w:[118,68]},b:{...S,e:[103,80],w:[106,102]},ar:[[132,70,122,106,142,92]],c:'Локти прижаты и неподвижны, внизу дожимай до конца.'},
+pulldown:{n:'Тяга верхнего блока',w:'wb',eq:'<rect class="eqf" x="78" y="112" width="44" height="6"/><circle class="eq" cx="100" cy="6" r="4"/>',cabmid:[100,10],a:{head:[100,56],s:[90,72],s2:[110,72],p:[100,112],k:[90,116],f:[90,150],k2:[110,116],f2:[110,150],e:[78,52],w:[70,32],e2:[122,52],w2:[130,32]},b:{head:[100,56],s:[90,72],s2:[110,72],p:[100,112],k:[90,116],f:[90,150],k2:[110,116],f2:[110,150],e:[76,88],w:[78,68],e2:[124,88],w2:[122,68]},ar:[[44,36,44,74],[156,36,156,74]],c:'Тяни гриф к верху груди, грудь вперёд, без рывков корпусом.'},
+cabrow:{n:'Тяга горизонтального блока',w:'h',eq:'<rect class="eqf" x="58" y="120" width="44" height="6"/><path class="eq" d="M130 104V138" style="stroke-width:4"/><rect class="eqf" x="184" y="80" width="8" height="72"/>',cab:[186,96],a:{head:[96,64],s:[90,78],p:[80,118],k:[108,104],f:[126,122],e:[106,84],w:[127,88]},b:{head:[84,60],s:[82,76],p:[80,118],k:[108,104],f:[126,122],e:[66,92],w:[88,96]},ar:[[140,72,104,72]],c:'Корпус почти неподвижен, сводишь лопатки в конце.'},
+straight:{n:'Пуловер на верхнем блоке',w:'h',eq:'<circle class="eq" cx="172" cy="6" r="4"/>',cab:[172,10],a:{head:[118,50],s:[110,62],p:[96,100],k:[102,126],f:[100,152],e:[126,46],w:[142,32]},b:{head:[118,50],s:[110,62],p:[96,100],k:[102,126],f:[100,152],e:[113,84],w:[116,104]},ar:[[160,44,136,112,176,92]],c:'Руки почти прямые, опускай рукоять к бёдрам за счёт спины.'},
+preacher:{n:'Сгибания на скамье Скотта',w:'bb',eq:'<path class="eqf" d="M98 76L130 98L126 105L94 83Z"/><path class="eq" d="M112 96V152"/>',a:{head:[92,54],s:[96,72],p:[84,112],k:[108,118],f:[108,152],e:[122,96],w:[138,112]},b:{head:[92,54],s:[96,72],p:[84,112],k:[108,118],f:[108,152],e:[122,96],w:[120,72]},ar:[[148,112,128,62,158,80]],c:'Внизу не разгибай руку до щелчка, держи напряжение.'}
+};
+const D=[
+{id:'day1',d:'Пн',t:'День 1. Грудь, плечи, трицепс',s:'Тяжёлый день на силу',x:[['bench','4×5','2–3 мин'],['incline','3×8','2 мин'],['ohp','4×6','2–3 мин'],['lat','3×12–15','1 мин'],['french','3×10','1,5 мин']]},
+{id:'day2',d:'Вт',t:'День 2. Спина, бицепс',s:'Тяжёлый день на силу',x:[['pullup','4×6','2–3 мин'],['row','4×6','2–3 мин'],['dbrow','3×10','1,5 мин'],['face','3×15','1 мин'],['curl','3×8','1,5 мин']]},
+{id:'day3',d:'Чт',t:'День 3. Грудь, плечи, трицепс',s:'Объёмный день на рельеф',x:[['dbbench','4×10','1,5 мин'],['dips','3×8–12','1,5 мин'],['seatpress','3×10','1,5 мин'],['cross','3×12–15','1 мин'],['push','3×12–15','1 мин']]},
+{id:'day4',d:'Пт',t:'День 4. Спина, руки',s:'Объёмный день на рельеф',x:[['pulldown','4×10','1,5 мин'],['cabrow','3×12','1,5 мин'],['straight','3×15','1 мин'],['hammer','3×12','1 мин'],['preacher','3×12','1 мин']]}
+];
+const P=a=>a.join(' ');
+function wt(t,[x,y]){
+ if(t==='bb')return `<circle class="wt" cx="${x}" cy="${y}" r="9"/><circle class="eqf" cx="${x}" cy="${y}" r="2.5"/>`;
+ if(t==='db')return `<rect class="wt" x="${x-9}" y="${y-4}" width="18" height="8" rx="2"/>`;
+ if(t==='h')return `<circle class="wt" cx="${x}" cy="${y}" r="3.5"/>`;
+ return '';
+}
+function fig(q,e,cls){
+ const C={sk:'#eab68f',sk2:'#cf9a73',sh:'#2f80c4',sh2:'#23639c',pa:'#2a3448',pa2:'#1d2536',hr:'#3b2a20',so:'#f4f6f8'};
+ const seg=(a,b,w,c)=>`<path d="M${P(a)}L${P(b)}" stroke="${c}" stroke-width="${w}"/>`;
+ let o='';
+ if(e.cab)o+=`<path class="cab" d="M${P(q.w)}L${P(e.cab)}"/>`;
+ if(e.cab2&&q.w2)o+=`<path class="cab" d="M${P(q.w2)}L${P(e.cab2)}"/>`;
+ const n=q.s2?[(q.s[0]+q.s2[0])/2,q.s[1]]:q.s;
+ const front=!!q.s2&&!e.arm2;
+ let g=`<g class="fig ${cls}">${o}`;
+ const leg=(k,f,far)=>seg(q.p,k,13,far?C.pa2:C.pa)+seg(k,f,9,far?C.sk2:C.sk)+`<circle cx="${f[0]}" cy="${f[1]-1}" r="5.5" fill="#1d2536" stroke="none"/>`;
+ const arm=(s,el,w,far)=>seg(s,el,10,far?C.sh2:C.sh)+seg(el,w,7.5,far?C.sk2:C.sk)+`<circle cx="${w[0]}" cy="${w[1]}" r="4.5" fill="${far?C.sk2:C.sk}"/>`;
+ // far limbs first (side view)
+ if(q.k2&&!front)g+=leg(q.k2,q.f2,1);
+ if(q.e2&&!front)g+=arm(q.s2||q.s,q.e2,q.w2,1);
+ if(front&&q.k2)g+=leg(q.k2,q.f2,0);
+ g+=leg(q.k,q.f,0);
+ // torso
+ const tv=[q.p[0]-n[0],q.p[1]-n[1]],tl=Math.hypot(...tv)||1,u=[tv[0]/tl,tv[1]/tl];
+ g+=seg(n,[n[0]+u[0]*tl*.62,n[1]+u[1]*tl*.62],front?22:19,C.sh)+seg([n[0]+u[0]*tl*.62,n[1]+u[1]*tl*.62],q.p,front?20:17,C.pa);
+ if(q.s2)g+=seg(q.s,q.s2,12,C.sh);
+ // neck + head
+ const hv=[q.head[0]-n[0],q.head[1]-n[1]],hl=Math.hypot(...hv)||1,h=[hv[0]/hl,hv[1]/hl];
+ g+=seg(n,[n[0]+h[0]*hl*.5,n[1]+h[1]*hl*.5],6,C.sk);
+ g+=`<circle cx="${q.head[0]+h[0]*1.8}" cy="${q.head[1]+h[1]*1.8}" r="9.5" fill="${C.hr}" stroke="none"/><circle cx="${q.head[0]-h[0]*1.2}" cy="${q.head[1]-h[1]*1.2}" r="8.2" fill="${C.sk}" stroke="none"/>`;
+ if(front)g+=`<circle cx="${q.head[0]-3}" cy="${q.head[1]+1}" r="1.1" fill="${C.hr}" stroke="none"/><circle cx="${q.head[0]+3}" cy="${q.head[1]+1}" r="1.1" fill="${C.hr}" stroke="none"/><path d="M${q.head[0]-2.5} ${q.head[1]+4.5}Q${q.head[0]} ${q.head[1]+6.5} ${q.head[0]+2.5} ${q.head[1]+4.5}" stroke="${C.hr}" stroke-width="1.2"/>`;
+ if(front&&q.e2)g+=arm(q.s2,q.e2,q.w2,0);
+ g+=arm(q.s,q.e,q.w,0);
+ if(e.w==='wb')g+=`<path class="cab" d="M${(q.w[0]+q.w2[0])/2} ${q.w[1]}L${P(e.cabmid)}"/><path d="M${q.w[0]-12} ${q.w[1]}H${q.w2[0]+12}" stroke="#55657a" stroke-width="4"/>`;
+ else{g+=wt(e.w,q.w);if(q.w2&&!e.arm2)g+=wt(e.w,q.w2)}
+ return g+'</g>';
+}
+let k=0;
+function svg(e){
+ const id='m'+(k++);
+ const ar=e.ar.map(([x1,y1,x2,y2,cx,cy])=>`<path class="ar" marker-end="url(#${id})" d="M${x1} ${y1}${cx!=null?`Q${cx} ${cy} `:'L'}${x2} ${y2}"/>`).join('');
+ return `<svg viewBox="0 0 200 160" role="img" aria-label="${e.n}: схема движения"><defs><marker id="${id}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#ff7a1a"/></marker></defs>${ground}${e.eq}${fig(e.a,e,'gh')}${fig(e.b,e,'')}${ar}</svg>`;
+}
+
+function svgA(key,e){
+ const id='m'+(k++);
+ const ar=e.ar.map(([x1,y1,x2,y2,cx,cy])=>`<path class="ar" marker-end="url(#${id})" d="M${x1} ${y1}${cx!=null?`Q${cx} ${cy} `:'L'}${x2} ${y2}"/>`).join('');
+ return `<svg viewBox="0 0 200 160" role="img" aria-label="${e.n}: анимация движения" data-k="${key}"><defs><marker id="${id}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#ff7a1a"/></marker></defs>${ground}${e.eq}<g class="live">${fig(e.a,e,'')}</g>${ar}</svg>`;
+}
+const lerpP=(a,b,t)=>{const o={};for(const j in a)o[j]=b[j]?[a[j][0]+(b[j][0]-a[j][0])*t,a[j][1]+(b[j][1]-a[j][1])*t]:a[j];return o};
+const ease=x=>x<.5?2*x*x:1-((-2*x+2)**2)/2;
+function phase(ms){const c=ms%3400;if(c<1000)return ease(c/1000);if(c<1500)return 1;if(c<3000)return 1-ease((c-1500)/1500);return 0}
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+let vis=new Set();
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target)));
+function frame(ms){
+ const t=RM.matches?1:phase(ms);
+ vis.forEach(sv=>{const e=X[sv.dataset.k];const g=sv.querySelector('.live');g.innerHTML=(RM.matches?fig(e.a,e,'gh'):'')+fig(lerpP(e.a,e.b,t),e,'')});
+ requestAnimationFrame(frame);
+}
+function watch(){vis.clear();io.disconnect();document.querySelectorAll('svg[data-k]').forEach(x=>io.observe(x))}
+const DIR={bench:'↑ Жим вверх',dbbench:'↑ Жим вверх',incline:'↑ Жим вверх',ohp:'↑ Жим над головой',lat:'↗ Руки в стороны',french:'↑ Разгибание вверх',pullup:'↑ Тянись вверх',row:'↑ Тяга к поясу',dbrow:'↑ Тяга к поясу',face:'← Тяга к лицу',curl:'↑ Сгибание к плечам',hammer:'↑ Сгибание к плечам',dips:'↑ Выжимай вверх',seatpress:'↑ Жим вверх',cross:'↘↙ Сведение рук',push:'↓ Разгибание вниз',pulldown:'↓ Тяга к груди',cabrow:'← Тяга к себе',straight:'↓ Руки к бёдрам',preacher:'↑ Сгибание вверх'};
+function photo(key,e){return `<div class="ph" role="img" aria-label="${e.n}: два положения"><img src="img/${key}-0.jpg" alt="" loading="lazy"><img src="img/${key}-1.jpg" alt="" loading="lazy"></div><span class="dir">${DIR[key]}</span>`}
+const sets=s=>parseInt(s,10);
+const reps=s=>s.split('×')[1];
+const pl=(n,a,b,c)=>n%10==1&&n%100!=11?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c;
+const restSec=r=>Math.round(parseFloat(r.replace(',','.'))*60);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let st={w:{},d:{}};try{const v=JSON.parse(localStorage.getItem('gymapp')||'null');if(v&&v.w)st=v;else{const o=JSON.parse(localStorage.getItem('gymw')||'{}');for(const key in o)st.w[key]=o[key]}}catch(_){}
+const save=()=>{try{localStorage.setItem('gymapp',JSON.stringify(st))}catch(_){}};
+const $=i=>document.getElementById(i);
+let cur=0;
+function render(){
+ const d=D[cur];
+ $('dd').textContent='День '+(cur+1)+' из 4 · '+d.s;$('dt').textContent=d.t.split('. ')[1];$('ds').textContent=(cur<2?'Мало повторов, большой вес, длинный отдых.':'Больше повторов, короче отдых, держи мышцу в напряжении.');
+ $('list').innerHTML=d.x.map(([key,sr,r],i)=>{const e=X[key],fid=`w-${d.id}-${i}`,n=sets(sr),done=st.d[fid]||[];const all=done.filter(Boolean).length>=n;
+ return `<article class="ex${all?' done':''}" data-i="${i}"><div class="pic">${svgA(key,e)}<span class="dir">${DIR[key]}</span><span class="num">${all?'Готово':(i+1)+' из '+d.x.length}</span></div><div class="t"><h3>${e.n}</h3><div class="sr"><div><b>${sets(sr)}</b><span>${pl(sets(sr),"подход","подхода","подходов")}</span></div><div><b>${reps(sr)}</b><span>повторов</span></div><div><b>${r.replace(" мин","")}</b><span>мин отдых</span></div></div><p>${e.c}</p><div class="row"><div class="sets" aria-label="Отметить подходы">${Array.from({length:n},(_,j)=>`<button type="button" data-f="${fid}" data-j="${j}" data-r="${restSec(r)}" aria-pressed="${!!done[j]}" class="${done[j]?'on':''}">${j+1}</button>`).join('')}</div><label for="${fid}">Вес, кг <input id="${fid}" inputmode="decimal" value="${esc(st.w[fid]||'')}"></label></div></div></article>`}).join('');
+ $('tabs').innerHTML=D.map((x,i)=>`<button type="button" role="tab" aria-selected="${i===cur}" data-t="${i}"><b>День ${i+1}</b><span>${x.t.split('. ')[1]}</span></button>`).join('');
+ prog();watch();
+}
+function prog(){
+ const d=D[cur];let tot=0,ok=0;
+ d.x.forEach(([k,sr],i)=>{const n=sets(sr);tot+=n;ok+=(st.d[`w-${d.id}-${i}`]||[]).slice(0,n).filter(Boolean).length});
+ $('pb').style.width=(tot?ok/tot*100:0)+'%';$('pt').textContent=`Подходов сделано: ${ok} из ${tot}`;
+}
+let tm=null,left=0;
+function tick(){$('rt').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left<=0){stop();return}left--}
+function startRest(s){clearInterval(tm);left=s;$('rest').classList.add('show');tick();tm=setInterval(tick,1000)}
+function stop(){clearInterval(tm);tm=null;$('rest').classList.remove('show')}
+$('rs').addEventListener('click',stop);
+document.addEventListener('click',ev=>{
+ const t=ev.target.closest('button');if(!t)return;
+ if(t.dataset.t!=null){cur=+t.dataset.t;location.hash=D[cur].id;render();scrollTo(0,0);return}
+ if(t.dataset.f){const f=t.dataset.f,j=+t.dataset.j,a=st.d[f]||(st.d[f]=[]);a[j]=!a[j];save();if(a[j])startRest(+t.dataset.r);const sc=scrollY;render();scrollTo(0,sc);return}
+});
+$('reset').addEventListener('click',()=>{const d=D[cur];d.x.forEach((_,i)=>delete st.d[`w-${d.id}-${i}`]);save();stop();render()});
+document.addEventListener('input',ev=>{const t=ev.target;if(t.id&&t.id.startsWith('w-')){st.w[t.id]=t.value;save()}});
+function fromHash(){const i=D.findIndex(d=>'#'+d.id===location.hash);cur=i<0?0:i}
+addEventListener('hashchange',()=>{fromHash();render()});
+fromHash();render();requestAnimationFrame(frame);
+}
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script>
+</body></html>
